@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Send a Christmas Gift — Purple Sky Comfort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #160d26;
+      --bg-bottom: #26163f;
+      --paper: #fdfaf3;
+      --paper-line: rgba(139, 114, 168, 0.16);
+      --ink: #2b213a;
+      --ink-soft: #64567a;
+      --accent: #7c4dff;
+      --accent-dark: #5e35b1;
+      --gold: #c98a2c;
+      --border: #e5dccb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(217, 159, 67, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(124, 77, 255, 0.22) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 36px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .card-wrap {
+      width: 100%;
+      max-width: 680px;
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 34px 32px 30px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5);
+      border: 1px solid #ede4d3;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: rgba(124, 77, 255, 0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .season-tag {
+      font-size: 13px;
+      color: #8f5e16;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(27px, 5vw, 35px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--ink-soft);
+      font-size: 15.5px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .gift-card {
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 13px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.12s, box-shadow 0.2s;
+    }
+
+    .gift-card:hover {
+      border-color: #c4b5fd;
+    }
+
+    .gift-card.active {
+      border-color: var(--accent);
+      background: #f8f5ff;
+      box-shadow: 0 6px 18px rgba(124, 77, 255, 0.15);
+    }
+
+    .gift-price {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .gift-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .gift-desc {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 580px) {
+      body { padding: 20px 10px 36px; }
+      .card-wrap { padding: 26px 18px 24px; border-radius: 16px; }
+      .gift-grid, .row { grid-template-columns: 1fr; }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--ink);
+      font-size: 15.5px;
+      padding: 12px 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.14);
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 32px;
+      padding: 8px 14px 10px;
+      background-color: #fffef9;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        var(--paper-line) 31px,
+        var(--paper-line) 32px
+      );
+      background-attachment: local;
+      margin-bottom: 6px;
+    }
+
+    .live-signature {
+      text-align: right;
+      font-family: "Caveat", Georgia, cursive;
+      font-size: 24px;
+      color: #5b3b8c;
+      min-height: 28px;
+      margin: 0 4px 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .live-signature.visible { opacity: 1; }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(124, 77, 255, 0.05);
+      border: 1px solid rgba(124, 77, 255, 0.16);
+      font-size: 14px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .checkbox-wrap input {
+      margin-top: 3px;
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    button.submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 22px;
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #8b5cf6, var(--accent-dark));
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(94, 53, 177, 0.3);
+      transition: transform 0.12s, filter 0.2s;
+    }
+
+    button.submit-btn:hover { filter: brightness(1.06); }
+    button.submit-btn:active { transform: scale(0.99); }
+    button.submit-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    fieldset {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .status {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: 10px;
+      display: none;
+      font-size: 15.5px;
+    }
+
+    .status.ok { display: block; background: #ecfdf3; border: 1px solid #86efac; color: #14532d; }
+    .status.pending { display: block; background: #f5f3ff; border: 1px solid #c4b5fd; color: #3b0764; }
+    .status.err { display: block; background: #fef2f2; border: 1px solid #fca5a5; color: #7f1d1d; }
+
+    #retryBtn { margin-top: 12px; }
+
+    .footer-note {
+      margin: 18px 0 0;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="card-wrap">
+    <div class="header-top">
+      <div class="badge">💜 Purple Sky Comfort</div>
+      <span class="season-tag">🎄 Holiday Gift Page</span>
+    </div>
+
+    <h1>Send a Christmas Gift</h1>
+    <p class="subtitle">
+      If Purple Sky Comfort has brought warmth to your evenings, you can send a small holiday gift for me and my grandma below. Every gift helps keep these Silver ARMY stories alive.
+    </p>
+
+    <form id="giftForm" method="post">
+      <fieldset id="giftFields" disabled>
+        <label>Choose a Gift</label>
+        <div class="gift-grid" role="radiogroup" aria-label="Gift Options">
+          <button type="button" class="gift-card" data-tier="10">
+            <div class="gift-price">$10</div>
+            <div class="gift-name">☕ Warm Tea for Me &amp; Grandma</div>
+            <div class="gift-desc">A sweet, cozy holiday thank-you that makes us both smile.</div>
+          </button>
+          <button type="button" class="gift-card active" data-tier="20">
+            <div class="gift-price">$20</div>
+            <div class="gift-name">💜 Sponsor a Comfort Video</div>
+            <div class="gift-desc">Helps create soothing BTS &amp; Silver ARMY stories for lonely nights.</div>
+          </button>
+          <button type="button" class="gift-card" data-tier="50">
+            <div class="gift-price">$50</div>
+            <div class="gift-name">🎄 Christmas Blessing</div>
+            <div class="gift-desc">A generous holiday blessing supporting the whole channel.</div>
+          </button>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="name">Your Name or Nickname (optional)</label>
+            <input id="name" name="name" type="text" maxlength="120" placeholder="e.g. Margaret, or Anonymous" />
+          </div>
+          <div>
+            <label for="location">Age &amp; Where You’re From (optional)</label>
+            <input id="location" name="location" type="text" maxlength="160" placeholder="e.g. 72, Florida" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="checkout_email">Your Email (for your receipt)</label>
+          <input id="checkout_email" name="checkout_email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" />
+        </div>
+
+        <label for="note">Write a Holiday Wish or Note (optional)</label>
+        <textarea
+          id="note"
+          name="message"
+          maxlength="10000"
+          placeholder="Leave a warm Christmas message for me and my grandma..."
+        ></textarea>
+        <div id="liveSignature" class="live-signature" aria-hidden="true"></div>
+
+        <label class="checkbox-wrap">
+          <input type="checkbox" name="shoutout_consent" value="Yes" />
+          <span>You may thank me by my first name &amp; city/state in a future Community Post or video (leave unchecked to stay private).</span>
+        </label>
+
+        <button type="submit" id="submitBtn" class="submit-btn">Send My Christmas Gift 🎄 ($20)</button>
+      </fieldset>
+    </form>
+
+    <noscript><p>Please enable JavaScript to send a gift.</p></noscript>
+    <div id="statusBox" class="status" role="status" tabindex="-1"></div>
+    <button type="button" id="retryBtn" class="submit-btn" hidden>Check Payment Status</button>
+
+    <p class="footer-note">Wishing you peace, warmth, and purple light this Christmas. 💜</p>
+  </main>
+
+  <script src="/gift.js" defer></script>
+</body>
+</html>

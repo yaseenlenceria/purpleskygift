@@ -1,0 +1,12 @@
+{
+  "name": "purpleskygift",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo 'Vercel static + API ready'"
+  },
+  "dependencies": {
+    "resend": "^6.50.0",
+    "stripe": "^23.4.0"
+  }
+}
