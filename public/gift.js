@@ -4,6 +4,9 @@ const submitButton = document.getElementById('submitBtn');
 const retryButton = document.getElementById('retryBtn');
 const statusBox = document.getElementById('statusBox');
 const giftCards = document.querySelectorAll('.gift-card');
+const giftGrid = document.getElementById('giftGrid');
+const changeGiftBtn = document.getElementById('changeGiftBtn');
+const detailsSection = document.getElementById('detailsSection');
 const heroEmoji = document.getElementById('heroEmoji');
 
 const TIER_LABELS = {
@@ -68,17 +71,38 @@ function updateButtonLabel() {
   submitButton.textContent = TIER_LABELS[selectedTier] || `Send Gift 💜 ($${selectedTier})`;
 }
 
-giftCards.forEach((card) => {
-  card.addEventListener('click', () => {
-    giftCards.forEach((c) => c.classList.remove('active'));
-    card.classList.add('active');
-    selectedTier = Number(card.dataset.tier || 20);
-    if (heroEmoji && card.dataset.emoji) {
-      heroEmoji.textContent = card.dataset.emoji;
-    }
-    updateButtonLabel();
+function selectGift(card) {
+  selectedTier = Number(card.dataset.tier || 20);
+  giftGrid?.classList.add('focused');
+  giftCards.forEach((c) => {
+    const isThis = c === card;
+    c.classList.toggle('active', isThis);
+    c.classList.toggle('expanded', isThis);
+    c.classList.toggle('is-hidden', !isThis);
   });
+  changeGiftBtn?.classList.add('visible');
+  detailsSection?.classList.add('visible');
+  if (heroEmoji && card.dataset.emoji) {
+    heroEmoji.textContent = card.dataset.emoji;
+  }
+  updateButtonLabel();
+}
+
+function resetGiftSelection() {
+  giftGrid?.classList.remove('focused');
+  giftCards.forEach((c) => {
+    c.classList.remove('active', 'expanded', 'is-hidden');
+  });
+  changeGiftBtn?.classList.remove('visible');
+  detailsSection?.classList.remove('visible');
+  if (heroEmoji) heroEmoji.textContent = '🎁';
+}
+
+giftCards.forEach((card) => {
+  card.addEventListener('click', () => selectGift(card));
 });
+
+changeGiftBtn?.addEventListener('click', resetGiftSelection);
 
 let attempt = params.get('attempt');
 let action = params.get('checkout');

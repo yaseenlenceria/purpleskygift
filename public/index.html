@@ -124,6 +124,88 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 22px;
+      transition: all 0.25s ease;
+    }
+
+    .gift-grid.focused {
+      grid-template-columns: 1fr;
+    }
+
+    .gift-card.is-hidden {
+      display: none;
+    }
+
+    .gift-card.expanded {
+      text-align: left;
+      padding: 20px 20px 18px;
+    }
+
+    .gift-expanded-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .gift-expanded-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gift-feeling {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 217, 125, 0.25);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #f4ecff;
+      font-style: italic;
+    }
+
+    .gift-card.expanded .gift-feeling {
+      display: block;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .change-gift-btn {
+      display: none;
+      margin: -10px auto 18px;
+      background: transparent;
+      border: 1px solid rgba(212, 184, 255, 0.28);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .change-gift-btn:hover {
+      color: #ffffff;
+      border-color: var(--gold);
+    }
+
+    .change-gift-btn.visible {
+      display: inline-block;
+    }
+
+    .details-section {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .details-section.visible {
+      display: block;
     }
 
     .gift-card {
@@ -320,52 +402,73 @@
 
     <form id="giftForm" method="post">
       <fieldset id="giftFields" disabled>
-        <div class="gift-grid" role="radiogroup" aria-label="Christmas Gift Options">
+        <div class="gift-grid" id="giftGrid" role="radiogroup" aria-label="Christmas Gift Options">
           <button type="button" class="gift-card" data-tier="10" data-emoji="✨">
-            <span class="gift-emoji">✨</span>
-            <div class="gift-price">$10</div>
-            <div class="gift-name">Purple Star</div>
-            <div class="gift-desc">Light a little star in the Purple Sky</div>
+            <div class="gift-top">
+              <span class="gift-emoji">✨</span>
+              <div class="gift-price">$10</div>
+              <div class="gift-name">Purple Star</div>
+              <div class="gift-desc">Light a little star in the Purple Sky</div>
+            </div>
+            <div class="gift-feeling">
+              “Seeing a $10 Purple Star from you honestly makes my whole week. Knowing someone out there smiled at my video and thought of me for Christmas makes every late night editing worth it. Thank you from the bottom of my heart.” 💜
+            </div>
           </button>
-          <button type="button" class="gift-card active" data-tier="20" data-emoji="🎁">
-            <span class="gift-emoji">🎁</span>
-            <div class="gift-price">$20</div>
-            <div class="gift-name">Cozy Holiday Gift</div>
-            <div class="gift-desc">Send a warm Christmas hug</div>
+          <button type="button" class="gift-card" data-tier="20" data-emoji="🎁">
+            <div class="gift-top">
+              <span class="gift-emoji">🎁</span>
+              <div class="gift-price">$20</div>
+              <div class="gift-name">Cozy Holiday Gift</div>
+              <div class="gift-desc">Send a warm Christmas hug</div>
+            </div>
+            <div class="gift-feeling">
+              “Opening a $20 Cozy Holiday Gift feels like receiving a real Christmas hug across the miles. I read your name and wish with the biggest smile—you make me feel so supported and never alone.” 💜
+            </div>
           </button>
           <button type="button" class="gift-card" data-tier="50" data-emoji="👑">
-            <span class="gift-emoji">👑</span>
-            <div class="gift-price">$50</div>
-            <div class="gift-name">Golden Purple Crown</div>
-            <div class="gift-desc">Make Christmas extra bright</div>
+            <div class="gift-top">
+              <span class="gift-emoji">👑</span>
+              <div class="gift-price">$50</div>
+              <div class="gift-name">Golden Purple Crown</div>
+              <div class="gift-desc">Make Christmas extra bright</div>
+            </div>
+            <div class="gift-feeling">
+              “A $50 Golden Purple Crown genuinely leaves me speechless and teary-eyed. Your kindness is a real Christmas blessing that helps me keep Purple Sky Comfort alive for every lonely heart at 2 AM.” 👑💜
+            </div>
           </button>
         </div>
 
-        <div class="row">
-          <div>
-            <label for="name">Your Name (optional)</label>
-            <input id="name" name="name" type="text" maxlength="120" placeholder="e.g. Margaret" />
-          </div>
-          <div>
-            <label for="location">City / State (optional)</label>
-            <input id="location" name="location" type="text" maxlength="160" placeholder="e.g. Florida" />
-          </div>
+        <div style="text-align: center;">
+          <button type="button" id="changeGiftBtn" class="change-gift-btn">← Choose a different gift</button>
         </div>
 
-        <div class="field-group">
-          <label for="checkout_email">Your Email (for your receipt)</label>
-          <input id="checkout_email" name="checkout_email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" />
+        <div id="detailsSection" class="details-section">
+          <div class="row">
+            <div>
+              <label for="name">Your Name (optional)</label>
+              <input id="name" name="name" type="text" maxlength="120" placeholder="e.g. Margaret" />
+            </div>
+            <div>
+              <label for="location">City / State (optional)</label>
+              <input id="location" name="location" type="text" maxlength="160" placeholder="e.g. Florida" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="checkout_email">Your Email (for your receipt)</label>
+            <input id="checkout_email" name="checkout_email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" />
+          </div>
+
+          <label for="note">Christmas Wish (optional)</label>
+          <textarea id="note" name="message" maxlength="10000" placeholder="Write a sweet Christmas wish if you'd like..."></textarea>
+
+          <label class="checkbox-wrap">
+            <input type="checkbox" name="shoutout_consent" value="Yes" />
+            <span>You may thank me by first name &amp; city in a Community Post (leave unchecked to stay private).</span>
+          </label>
+
+          <button type="submit" id="submitBtn" class="submit-btn">Send Cozy Holiday Gift 🎁 ($20)</button>
         </div>
-
-        <label for="note">Christmas Wish (optional)</label>
-        <textarea id="note" name="message" maxlength="10000" placeholder="Write a sweet Christmas wish if you'd like..."></textarea>
-
-        <label class="checkbox-wrap">
-          <input type="checkbox" name="shoutout_consent" value="Yes" />
-          <span>You may thank me by first name &amp; city in a Community Post (leave unchecked to stay private).</span>
-        </label>
-
-        <button type="submit" id="submitBtn" class="submit-btn">Send Cozy Holiday Gift 🎁 ($20)</button>
       </fieldset>
     </form>
 
