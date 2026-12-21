@@ -2,9 +2,9 @@ import { Resend } from "resend";
 import Stripe from "stripe";
 
 const GIFT_TIERS = {
-  10: { cents: 1000, label: "Warm Tea for Me & Grandma ($10)" },
-  20: { cents: 2000, label: "Sponsor a Comfort Video ($20)" },
-  50: { cents: 5000, label: "Christmas Blessing for Purple Sky ($50)" },
+  10: { cents: 1000, label: "Purple Star ($10)" },
+  20: { cents: 2000, label: "Cozy Holiday Gift ($20)" },
+  50: { cents: 5000, label: "Golden Purple Crown ($50)" },
 };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

@@ -4,31 +4,68 @@ const submitButton = document.getElementById('submitBtn');
 const retryButton = document.getElementById('retryBtn');
 const statusBox = document.getElementById('statusBox');
 const giftCards = document.querySelectorAll('.gift-card');
-const nameInput = document.getElementById('name');
-const locationInput = document.getElementById('location');
-const noteInput = document.getElementById('note');
-const liveSignature = document.getElementById('liveSignature');
+const heroEmoji = document.getElementById('heroEmoji');
+
+const TIER_LABELS = {
+  10: 'Send Purple Star ✨ ($10)',
+  20: 'Send Cozy Holiday Gift 🎁 ($20)',
+  50: 'Send Golden Purple Crown 👑 ($50)',
+};
 
 const params = new URLSearchParams(window.location.search);
 let selectedTier = 20;
 
-function updateButtonLabel() {
-  submitButton.textContent = `Send My Christmas Gift 🎄 ($${selectedTier})`;
-}
+// Animated twinkling stars + gentle Christmas snow
+(function initSky() {
+  const canvas = document.getElementById('skyCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const particles = [];
 
-function updateSignature() {
-  if (!liveSignature) return;
-  const n = nameInput?.value.trim() || '';
-  const loc = locationInput?.value.trim() || '';
-  const txt = noteInput?.value.trim() || '';
-  if (n || loc || txt) {
-    const parts = [n || 'With holiday love', loc].filter(Boolean).join(', ');
-    liveSignature.textContent = `— ${parts}`;
-    liveSignature.classList.add('visible');
-  } else {
-    liveSignature.textContent = '';
-    liveSignature.classList.remove('visible');
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
   }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 75; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2 + 0.6,
+      vy: Math.random() * 0.35 + 0.12,
+      vx: (Math.random() - 0.5) * 0.2,
+      alpha: Math.random() * 0.7 + 0.2,
+      gold: i % 4 === 0,
+      phase: Math.random() * Math.PI * 2,
+    });
+  }
+
+  function frame(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.y += p.vy;
+      p.x += p.vx;
+      if (p.y > h + 4) { p.y = -4; p.x = Math.random() * w; }
+      if (p.x > w + 4) p.x = -4;
+      if (p.x < -4) p.x = w + 4;
+      const pulse = 0.65 + 0.35 * Math.sin(t * 0.002 + p.phase);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold
+        ? `rgba(255, 217, 125, ${p.alpha * pulse})`
+        : `rgba(232, 214, 255, ${p.alpha * pulse})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+function updateButtonLabel() {
+  submitButton.textContent = TIER_LABELS[selectedTier] || `Send Gift 💜 ($${selectedTier})`;
 }
 
 giftCards.forEach((card) => {
@@ -36,13 +73,12 @@ giftCards.forEach((card) => {
     giftCards.forEach((c) => c.classList.remove('active'));
     card.classList.add('active');
     selectedTier = Number(card.dataset.tier || 20);
+    if (heroEmoji && card.dataset.emoji) {
+      heroEmoji.textContent = card.dataset.emoji;
+    }
     updateButtonLabel();
   });
 });
-
-nameInput?.addEventListener('input', updateSignature);
-locationInput?.addEventListener('input', updateSignature);
-noteInput?.addEventListener('input', updateSignature);
 
 let attempt = params.get('attempt');
 let action = params.get('checkout');
