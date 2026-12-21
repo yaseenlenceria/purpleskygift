@@ -71,8 +71,29 @@ function updateButtonLabel() {
   submitButton.textContent = TIER_LABELS[selectedTier] || `Send Gift 💜 ($${selectedTier})`;
 }
 
+function spawnSparkles(el) {
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 3;
+  for (let i = 0; i < 12; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'sparkle-dot';
+    const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.3;
+    const dist = 42 + Math.random() * 44;
+    dot.style.left = `${cx}px`;
+    dot.style.top = `${cy}px`;
+    dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+    dot.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+    dot.style.background = i % 2 === 0 ? '#ffd97d' : '#d2a8ff';
+    dot.style.boxShadow = `0 0 8px ${i % 2 === 0 ? '#ffd97d' : '#b78aff'}`;
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 800);
+  }
+}
+
 function selectGift(card) {
   selectedTier = Number(card.dataset.tier || 20);
+  spawnSparkles(card);
   giftGrid?.classList.add('focused');
   giftCards.forEach((c) => {
     const isThis = c === card;
@@ -84,8 +105,14 @@ function selectGift(card) {
   detailsSection?.classList.add('visible');
   if (heroEmoji && card.dataset.emoji) {
     heroEmoji.textContent = card.dataset.emoji;
+    heroEmoji.classList.remove('pop');
+    void heroEmoji.offsetWidth;
+    heroEmoji.classList.add('pop');
   }
   updateButtonLabel();
+  setTimeout(() => {
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 120);
 }
 
 function resetGiftSelection() {
